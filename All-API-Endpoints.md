@@ -12,7 +12,15 @@ When queried by the URL endpoints above, The 5 emotions percent in decimal forma
 - sadness
 - surprise
 
+#### Example Song Emotions Post request format
+
+ ['POST']
+{
+	"lyrics":"Listen to the song here in my heart A melody I start but can't complete Listen to the sound from deep within Its only beginning to find release... "
+}
+
 #### Example Song Emotions response
+Status: 200OK
 
 `
 {
@@ -26,3 +34,53 @@ When queried by the URL endpoints above, The 5 emotions percent in decimal forma
 
 ## Similar Songs
 - [`POST` /similar-songs/]
+
+### Similar Songs Response Information
+
+When queried by the URL endpoints above, a list of similar songs to the emotions posted will be retuned as a list of JSON objects. Each JSON object includes the following information:
+
+- artist 
+
+- title
+
+#### Example Similar Songs Post request format
+
+ ['POST']
+`
+{
+	"joy":"0.65",
+	"anger":"0.35",
+	"sadness":"0.12",
+	"fear":"0.36",
+	"surprise":"0.45"
+}
+`
+
+
+#### Example Song Emotions response
+Status: 200OK
+
+`
+[
+  {
+    "artist": "Talking Heads",
+    "title": "Artists Only"
+  },
+  {
+    "artist": "Blake Shelton",
+    "title": "Neon Light"
+  },
+  {
+    "artist": "Keith Urban",
+    "title": "All for You"
+  },
+  {
+    "artist": "Charlie Puth",
+    "title": "How Long"
+  },
+  {
+    "artist": "The Hit Crew",
+    "title": "Hamster Dance"
+  }
+]
+`
